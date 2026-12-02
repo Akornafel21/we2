@@ -11,6 +11,9 @@ import degreeCourseRoute from "./endpoints/degreeCourse/DegreeCourseRoute";
 import degreeCourseApplicationRoute from "./endpoints/degreeCourseApplication/DegreeCourseApplicationRoute";
 import { ensureDefaultAdmin } from "./endpoints/user/UserService";
 
+import loginBodyRoute from "./endpoints/user/UserRoutee";
+
+
 const app: Express = express();
 
 app.use(express.json());
@@ -28,6 +31,7 @@ app.use("/api/users", userRoute);
 app.use("/api/authenticate", authenticationRoute);
 app.use("/api/degreeCourses", degreeCourseRoute);
 app.use("/api/degreeCourseApplications", degreeCourseApplicationRoute);
+app.use("/api/abnahme", loginBodyRoute);
 
 app.use((_req: Request, res: Response): void => {
     res.status(404).json({ Error: "Endpoint not existing" });
